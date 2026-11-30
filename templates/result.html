@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analysis Result</title>
+  <link rel="icon" href="/static/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: linear-gradient(120deg, #e2eafc 0%, #cfd9df 50%, #b5c6e0 100%);
+      background-size: 200% 200%;
+      animation: AnimateBG 24s ease infinite;
+    }
+    @keyframes AnimateBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .logo-breathing {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 90%;
+    }
+    .logo-breathing img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #497eeb;
+      animation: breathing 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-breathing">
+    <img src="/static/favicon.jpg" alt="Resume Checker Logo" />
+  </div>
+  <div class="page">
+    <h1><i class="fas fa-chart-bar"></i> {{ selected_prompt }}</h1>
+    {% if score is not none %}
+    <div style="max-width: 250px; margin: 0 auto 20px;">
+      <canvas id="scoreChart"></canvas>
+    </div>
+    <script>
+      const score = {{ score }};
+      const remaining = 100 - score;
+      let color;
+      if (score < 50) {
+        color = '#fe0101e3';
+      } else if (score < 75) {
+        color = '#fcd600ff';
+      } else {
+        color = '#1cef00ff';
+      }
+      const ctx = document.getElementById('scoreChart').getContext('2d');
+      new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: ['Match Score', 'Remaining'],
+          datasets: [{
+            data: [score, remaining],
+            backgroundColor: [color, '#e0e0e0'],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    </script>
+    {% endif %}
+
+    <div class="plain-text" id="result-block">
+      {{ result | safe }}
+    </div>
+    <div class="resume-download-section">
+      <h3>Your Updated Resume is Ready! <i class="fas fa-smile-wink"></i></h3>
+      <p>Download your resume in your preferred format:</p>
+      <div class="download-buttons">
+        {% if pdf_download %}
+        <a href="{{ pdf_download }}" class="download-btn pdf" download>
+          <i class="fas fa-file-pdf"></i> PDF
+        </a>
+        {% endif %}
+        {% if docx_download %}
+        <a href="{{ docx_download }}" class="download-btn docx" download>
+          <i class="fas fa-file-word"></i> DOCX
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="button-container">
+      <a href="/" class="back-button"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

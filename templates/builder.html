@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Builder</title>
+  <link rel="icon" href="/static/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e2eafc 0%, #cfd9df 50%, #b5c6e0 100%);
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+    .page { max-width: 900px; margin: 0 auto; }
+    
+    .form-section { margin-bottom: 25px; background: rgba(255,255,255,0.5); padding: 15px; border-radius: 10px; }
+    .form-section h3 { margin-top: 0; color: #2E74B5; border-bottom: 2px solid #2E74B5; padding-bottom: 5px; display: inline-block;}
+    
+    .form-section label {
+      font-weight: 700;
+      color: #223046;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+      display: block;
+      margin-top: 10px;
+    }
+    
+    .form-section input[type="text"],
+    .form-section input[type="email"],
+    .form-section input[type="date"],
+    .form-section textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 7px;
+      border: 1.3px solid #bfc9d6;
+      background: #f6f8fb;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    
+    .form-section textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .entry-box {
+      border: 1px solid #ccc;
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      position: relative;
+    }
+    
+    .remove-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .add-btn {
+      background: #4ecdc4;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #7d85e6 0%, #8fd3f4 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .submit-btn:hover { box-shadow: 0 4px 15px #7d85e680; }
+
+    /* Loading Overlay Styles */
+    .loading-container {
+        display: none;
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        text-align: center;
+        margin-top: 20px;
+    }
+    .loading-spinner {
+        font-size: 50px;
+        color: #7d85e6;
+        margin-bottom: 20px;
+    }
+    .progress-bar-bg {
+        width: 100%;
+        background: #eee;
+        height: 12px;
+        border-radius: 6px;
+        margin-top: 25px;
+        overflow: hidden;
+    }
+    .progress-bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #7d85e6, #8fd3f4);
+        transition: width 0.5s ease;
+    }
+    .loading-steps {
+        margin-top: 15px;
+        color: #666;
+        font-size: 14px;
+        font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1><i class="fas fa-file-alt"></i> Professional Resume Builder</h1>
+    <p>Fill in your structured details. You can add multiple entries for each section.</p>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-container">
+        <i class="fas fa-magic fa-spin loading-spinner"></i>
+        <h2 style="color: #223046; margin: 0;">Building Your Resume</h2>
+        <p style="color: #555; font-size: 18px; margin-top: 10px;">Our AI is polishing your descriptions & formatting the layout.</p>
+        
+        <div class="progress-bar-bg">
+            <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+        <div id="loadingText" class="loading-steps">Initializing...</div>
+    </div>
+
+    <!-- MAIN FORM -->
+    <form id="builderForm" action="/build" method="post" onsubmit="startBuilding()">
+
+      <div class="form-section">
+        <h3>Personal Details <span style="color:red; font-size:0.8rem;">(Required)</span></h3>
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required>
+        
+        <div class="grid-2">
+            <div><label>Phone</label><input type="text" name="phone" required></div>
+            <div><label>Email</label><input type="email" name="email" required></div>
+            <div><label>LinkedIn URL</label><input type="text" name="linkedin"></div>
+            <div><label>GitHub URL</label><input type="text" name="github"></div>
+            <div><label>Portfolio URL</label><input type="text" name="portfolio"></div>
+        </div>
+        
+        <label>Professional Summary</label>
+        <textarea name="summary" placeholder="Brief professional overview..." required></textarea>
+      </div>
+
+      <div class="form-section">
+        <h3>Skills <span style="color:red; font-size:0.8rem;">(Required)</span></h3>
+        <div class="grid-2">
+            <div>
+                <label>Hard / Technical Skills</label>
+                <textarea name="hard_skills" placeholder="Java, Python, React, AWS, Docker..." required></textarea>
+            </div>
+            <div>
+                <label>Soft Skills</label>
+                <textarea name="soft_skills" placeholder="Leadership, Communication, Agile, Teamwork..." required></textarea>
+            </div>
+        </div>
+      </div>
+
+      <!-- Education (REQUIRED) -->
+      <div class="form-section" id="education-section">
+        <h3>Education <span style="color:red; font-size:0.8rem;">(Required)</span></h3>
+        <div id="education-container">
+            <div class="entry-box">
+                <div class="grid-2">
+                    <div><label>School/University</label><input type="text" name="edu_school" required></div>
+                    <div><label>Degree/Course</label><input type="text" name="edu_degree" required></div>
+                    <div><label>Start Date</label><input type="text" name="edu_start" placeholder="YYYY" required></div>
+                    <div><label>End Date</label><input type="text" name="edu_end" placeholder="YYYY" required></div>
+                </div>
+                <label>Grade/Score (Optional)</label>
+                <input type="text" name="edu_grade">
+            </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addEducation()"><i class="fas fa-plus"></i> Add Education</button>
+      </div>
+
+      <!-- Projects (REQUIRED) -->
+      <div class="form-section">
+        <h3>Projects <span style="color:red; font-size:0.8rem;">(Required)</span></h3>
+        <div id="project-container">
+            <div class="entry-box">
+                <label>Project Name</label><input type="text" name="proj_title" required>
+                <label>Tech Stack Used</label><input type="text" name="proj_tech">
+                <div class="grid-2">
+                    <div><label>Year</label><input type="text" name="proj_year" placeholder="YYYY" required></div>
+                    <div></div> <!-- Spacer -->
+                </div>
+                <label>Description</label>
+                <textarea name="proj_desc" placeholder="What did you build?" required></textarea>
+            </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addProject()"><i class="fas fa-plus"></i> Add Project</button>
+      </div>
+
+      <!-- Experience (Optional) -->
+      <div class="form-section">
+        <h3>Experience <span style="color:grey; font-size:0.8rem;">(Optional)</span></h3>
+        <div id="experience-container">
+            <div class="entry-box">
+                <div class="grid-2">
+                    <div><label>Job Title</label><input type="text" name="exp_title"></div>
+                    <div><label>Company Name</label><input type="text" name="exp_company"></div>
+                    <div><label>Start Date</label><input type="text" name="exp_start"></div>
+                    <div><label>End Date</label><input type="text" name="exp_end"></div>
+                </div>
+                <label>Responsibilities</label>
+                <textarea name="exp_desc"></textarea>
+            </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addExperience()"><i class="fas fa-plus"></i> Add Experience</button>
+      </div>
+
+      <!-- Certifications (Optional) -->
+      <div class="form-section">
+        <h3>Certifications <span style="color:grey; font-size:0.8rem;">(Optional)</span></h3>
+        <div id="cert-container">
+            <div class="entry-box">
+                <label>Certification Name</label><input type="text" name="cert_name">
+                <label>Issuing Organization</label><input type="text" name="cert_org">
+                <label>Date</label><input type="text" name="cert_date">
+            </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addCert()"><i class="fas fa-plus"></i> Add Certification</button>
+      </div>
+
+      <button type="submit" class="submit-btn"><i class="fas fa-magic"></i> Build My Resume</button>
+    </form>
+    <a href="/" style="display:block; margin-top:20px; text-align:center;">Back to Home</a>
+  </div>
+
+  <script>
+    // New Function to handle loading state
+    function startBuilding() {
+        const form = document.getElementById('builderForm');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const bar = document.getElementById('progressBar');
+        const text = document.getElementById('loadingText');
+
+        // Hide form, show loader
+        form.style.display = 'none';
+        loadingScreen.style.display = 'block';
+
+        // Scroll to top
+        window.scrollTo(0, 0);
+
+        // Simulation Loop
+        let width = 0;
+        const messages = [
+            "Structuring your personal details...",
+            "Polishing summary & objectives...",
+            "Formatting Hard & Soft Skills...",
+            "Aligning Projects & Experience dates...",
+            "Checking grammar with AI...",
+            "Generating high-quality PDF...",
+            "Creating editable DOCX file...",
+            "Finalizing your download..."
+        ];
+
+        const interval = setInterval(() => {
+            if (width >= 98) {
+                clearInterval(interval);
+            } else {
+                // Non-linear progress for realism
+                width += Math.random() * 3;
+                if (width > 98) width = 98;
+                
+                bar.style.width = width + "%";
+                
+                // Update text based on progress stage
+                const msgIndex = Math.floor((width / 100) * messages.length);
+                if (messages[msgIndex]) {
+                    text.innerText = messages[msgIndex];
+                }
+            }
+        }, 300); // Updates every 300ms
+    }
+
+    function createRemoveBtn(parent) {
+        const btn = document.createElement('button');
+        btn.className = 'remove-btn';
+        btn.innerHTML = '<i class="fas fa-trash"></i>';
+        btn.onclick = function() { parent.remove(); };
+        return btn;
+    }
+
+    function addEducation() {
+        const container = document.getElementById('education-container');
+        const div = document.createElement('div');
+        div.className = 'entry-box';
+        div.innerHTML = `
+            <div class="grid-2">
+                <div><label>School/University</label><input type="text" name="edu_school" required></div>
+                <div><label>Degree/Course</label><input type="text" name="edu_degree" required></div>
+                <div><label>Start Date</label><input type="text" name="edu_start" required></div>
+                <div><label>End Date</label><input type="text" name="edu_end" required></div>
+            </div>
+            <label>Grade/Score (Optional)</label><input type="text" name="edu_grade">
+        `;
+        div.appendChild(createRemoveBtn(div));
+        container.appendChild(div);
+    }
+
+    function addExperience() {
+        const container = document.getElementById('experience-container');
+        const div = document.createElement('div');
+        div.className = 'entry-box';
+        div.innerHTML = `
+            <div class="grid-2">
+                <div><label>Job Title</label><input type="text" name="exp_title"></div>
+                <div><label>Company Name</label><input type="text" name="exp_company"></div>
+                <div><label>Start Date</label><input type="text" name="exp_start"></div>
+                <div><label>End Date</label><input type="text" name="exp_end"></div>
+            </div>
+            <label>Responsibilities</label><textarea name="exp_desc"></textarea>
+        `;
+        div.appendChild(createRemoveBtn(div));
+        container.appendChild(div);
+    }
+
+    function addProject() {
+        const container = document.getElementById('project-container');
+        const div = document.createElement('div');
+        div.className = 'entry-box';
+        div.innerHTML = `
+            <label>Project Name</label><input type="text" name="proj_title" required>
+            <label>Tech Stack</label><input type="text" name="proj_tech">
+            <div class="grid-2">
+                <div><label>Year</label><input type="text" name="proj_year" placeholder="YYYY" required></div>
+                <div></div>
+            </div>
+            <label>Description</label><textarea name="proj_desc" required></textarea>
+        `;
+        div.appendChild(createRemoveBtn(div));
+        container.appendChild(div);
+    }
+
+    function addCert() {
+        const container = document.getElementById('cert-container');
+        const div = document.createElement('div');
+        div.className = 'entry-box';
+        div.innerHTML = `
+            <label>Certification Name</label><input type="text" name="cert_name">
+            <label>Issuing Organization</label><input type="text" name="cert_org">
+            <label>Date</label><input type="text" name="cert_date">
+        `;
+        div.appendChild(createRemoveBtn(div));
+        container.appendChild(div);
+    }
+  </script>
+</body>
+</html>

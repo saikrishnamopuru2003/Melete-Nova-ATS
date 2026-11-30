@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Checker</title>
+  <link rel="icon" href="/static/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body.bg {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(120deg, #e2eafc 0%, #cfd9df 50%, #b5c6e0 100%);
+      background-size: 200% 200%;
+      animation: AnimateBG 24s ease infinite;
+      color: #223046 !important;
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes AnimateBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .logo-breathing {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 90%;
+    }
+    .logo-breathing img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #497eeb;
+      animation: breathing 2.8s ease-in-out infinite;
+    }
+    @keyframes breathing {
+      0% { transform: scale(1); box-shadow: 0 2px 16px #b4befc;}
+      40% { transform: scale(1.14); box-shadow: 0 8px 24px #c1c6f6;}
+      60% { transform: scale(1.14); box-shadow: 0 8px 20px #a6a9e0;}
+      100% { transform: scale(1); box-shadow: 0 2px 16px #b4befc;}
+    }
+    .center-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100vw;
+      padding: 0;
+      padding-bottom: 40px; /* Add space at bottom */
+    }
+    .header-section {
+      margin-top: 40px;
+      margin-bottom: 32px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .resume-tagline {
+      color: #7d85e6;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    .typewriter {
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      border-radius: 10px;
+      color: #223046;
+      padding: 8px 32px;
+      margin-bottom: 18px;
+      text-align: center;
+      border: none;
+      width: fit-content;
+      text-shadow: 0 2px 8px #dde2f7;
+    }
+    .resume-desc {
+      color: #2c354c;
+      border-radius: 7px;
+      padding: 18px 0;
+      font-size: 20px;
+      width: 95vw;
+      max-width: 96vw;
+      margin-bottom: 32px;
+      text-align: center;
+      letter-spacing: .01em;
+      font-weight: 500;
+    }
+    .main-form-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100vw;
+      margin-top: 0;
+    }
+    .resume-form.left-panel-content {
+      background: #fff;
+      box-shadow: 0 6px 24px 0 #dde2f7 !important;
+      border-radius: 20px;
+      padding: 36px 34px 26px 34px;
+      width: 100%;
+      max-width: 600px;
+      min-width: 320px;
+      margin: 0 auto 0 auto; /* Removed bottom margin, handled by gap */
+      font-size: 18px;
+      box-sizing: border-box;
+    }
+    .resume-label {
+      font-weight: 700;
+      color: #223046;
+      margin-top: 10px;
+      margin-bottom: 7px;
+      font-size: 20px;
+      display: block;
+    }
+    .resume-select,
+    .resume-textarea,
+    .resume-file {
+      width: 100%;
+      padding: 12px 11px;
+      margin-bottom: 18px;
+      border-radius: 7px;
+      border: 1.3px solid #bfc9d6;
+      background: #f6f8fb;
+      color: #223046;
+      font-size: 17px;
+      box-sizing: border-box;
+    }
+    .resume-btn {
+      background: linear-gradient(90deg, #7d85e6 0%, #8fd3f4 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 15px 0;
+      border-radius: 10px;
+      font-size: 22px;
+      margin-top: 10px;
+      width: 100%;
+      box-shadow: 0 2px 10px #7d85e650;
+      border: none;
+      letter-spacing: .03em;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .resume-btn:hover {
+      background: linear-gradient(90deg, #223046 0%, #7d85e6 100%);
+    }
+    .resume-privacy {
+      font-size: 15px;
+      text-align: left;
+      color: #7d85e6;
+      margin-top: 10px;
+      margin-left: 8px;
+    }
+
+    /* --- NEW PROMO SECTION STYLES --- */
+    .promo-section {
+        width: 100%;
+        max-width: 600px; /* Match form width */
+        margin-top: 25px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .promo-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(125, 133, 230, 0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .promo-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(125, 133, 230, 0.25);
+    }
+
+    .promo-icon-box {
+        background: linear-gradient(135deg, #f0f2ff 0%, #eef1f5 100%);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        color: #7d85e6;
+        font-size: 22px;
+    }
+
+    /* Distinguish the Builder card slightly */
+    .promo-card.builder .promo-icon-box {
+        color: #4ecdc4;
+        background: linear-gradient(135deg, #e0fffb 0%, #f0fcfa 100%);
+    }
+
+    .promo-text h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+        color: #223046;
+    }
+
+    .promo-text p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: #6c757d;
+        line-height: 1.4;
+    }
+
+    .promo-arrow {
+        margin-top: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #7d85e6;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+    
+    .promo-card.builder .promo-arrow { color: #4ecdc4; }
+
+    .promo-card:hover .promo-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* --- END NEW STYLES --- */
+
+    @media (max-width: 700px) {
+      .header-section { margin-top: 16px; }
+      .typewriter { font-size: 30px; padding: 8px 6vw; }
+      .resume-form.left-panel-content {
+        padding: 22px 18px;
+        border-radius: 13px;
+        min-width: unset;
+        max-width: 92vw;
+      }
+      .resume-desc { font-size: 16px; padding: 12px 0; }
+      
+      /* Stack cards on mobile */
+      .promo-section {
+          grid-template-columns: 1fr;
+          max-width: 92vw;
+      }
+      .promo-card {
+          flex-direction: row;
+          text-align: left;
+          padding: 15px 20px;
+          align-items: center;
+      }
+      .promo-icon-box {
+          margin-bottom: 0;
+          margin-right: 15px;
+          width: 40px; 
+          height: 40px;
+          font-size: 18px;
+      }
+      .promo-arrow { display: none; } /* Hide animation on mobile for cleaner look */
+    }
+  </style>
+  <script>
+    function showLoading() {
+      const form = document.querySelector('.resume-form');
+      form.classList.add('processing');
+      [...form.elements].forEach(el => {
+        if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
+            el.readOnly = true;
+        }
+        el.style.pointerEvents = "none";
+      });
+      form.style.display = 'none';
+      document.getElementById('progressSection').style.display = 'block';
+      let fill = document.getElementById('progressFill');
+      let status = document.getElementById('progressStatus');
+      let progress = 0;
+      let steps = [
+        "Analyzing resume structure...",
+        "Checking grammar & spelling...",
+        "Spotting power words...",
+        "Evaluating keywords match...",
+        "Scanning for ATS compliance...",
+        "Generating recommendations...",
+        "Almost there...",
+        "Polishing up presentation...",
+        "Done! Preparing your results..."
+      ];
+      let interval = setInterval(() => {
+        progress += 10;
+        fill.style.width = progress + "%";
+        status.textContent = steps[Math.min(Math.floor(progress / 10), steps.length - 1)];
+        if (progress >= 100) {
+          clearInterval(interval);
+        }
+      }, 1100);
+    }
+  </script>
+</head>
+<body class="bg">
+  <div class="logo-breathing">
+    <img src="/static/favicon.jpg" alt="Logo" />
+  </div>
+  <div class="center-container">
+    <div class="header-section">
+      <h5 class="resume-tagline">RESUME CHECKER</h5>
+      <div id="typewriter" class="typewriter"></div>
+      <script>
+        const text = "IS YOUR RESUME GOOD ENOUGH?";
+        const speed = 45;
+        let i = 0;
+        function typeWriter() {
+          if (i < text.length) {
+            document.getElementById("typewriter").textContent += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+          }
+        }
+        typeWriter();
+      </script>
+      <p id="resumeTypewriter" class="resume-desc" style="visibility:hidden;"></p>
+      <script>
+        const typewriterText = "A complimentary, fast & formal AI resume checker. Run essential checks to ensure your resume is ready to impress.";
+        const para = document.getElementById('resumeTypewriter');
+        function typeWriterEffect(text, element, speed = 7) {
+          let i = 0;
+          function typing() {
+            if (i < text.length) {
+              if (text.charAt(i) === "\n") {
+                element.innerHTML += "<br>";
+              } else {
+                element.innerHTML += text.charAt(i);
+              }
+              i++;
+              setTimeout(typing, speed);
+            }
+          }
+          typing();
+        }
+        setTimeout(() => {
+          para.style.visibility = 'visible';
+          typeWriterEffect(typewriterText, para, 7);
+        }, 1200);
+      </script>
+    </div>
+
+    <div class="main-form-container">
+      
+      <!-- Main Analysis Form -->
+      <form action="/" class="resume-form left-panel-content" method="post" enctype="multipart/form-data" onsubmit="showLoading()">
+        {% if error %}
+        <div class="resume-error" style="color: red; margin-bottom: 15px;">Error: {{ error }}</div>
+        {% endif %}
+        
+        <label for="selected_prompt" class="resume-label">Choose Analysis Type:</label>
+        <select name="selected_prompt" id="selected_prompt" class="resume-select" required>
+          <option value="">-- Select --</option>
+          <option value="Detailed suggestions and improvements">Detailed suggestions and improvements</option>
+          <option value="Job description matcher">Job description matcher</option>
+          <option value="Quick scan">Quick scan</option>
+        </select>
+
+        <div id="job_description_container" style="display: none;">
+          <label for="job_description" class="resume-label">Job Description <span style="color:red">*</span>:</label>
+          <textarea name="job_description" id="job_description" class="resume-textarea" placeholder="Paste the job description here..."></textarea>
+        </div>
+
+        <script>
+          const select = document.getElementById('selected_prompt');
+          const descContainer = document.getElementById('job_description_container');
+          const jobDesc = document.getElementById('job_description');
+          
+          function toggleJD() {
+            if (select.value === 'Job description matcher') {
+              descContainer.style.display = 'block';
+              jobDesc.setAttribute('required', 'required');
+            } else {
+              descContainer.style.display = 'none';
+              jobDesc.removeAttribute('required');
+            }
+          }
+
+          select.addEventListener('change', toggleJD);
+          window.addEventListener('DOMContentLoaded', toggleJD);
+        </script>
+
+        <label for="resume" class="resume-label">Upload Resume <span style="color:red">*</span> (PDF, DOCX, TXT):</label>
+        <input type="file" name="resume" id="resume" accept=".pdf, .docx, .txt" class="resume-file" required>
+
+        <button type="submit" class="resume-btn"><i class="fas fa-search"></i> Analyze My Resume</button>
+        <p class="resume-privacy"><i class="fas fa-lock"></i> Your data remains private</p>
+      </form>
+
+      <!-- Loading State -->
+      <div class="progress-section left-panel-content" id="progressSection" style="display: none; text-align:center;">
+        <div class="progress-header">
+          <h3><i class="fas fa-cog fa-spin"></i> Processing...</h3>
+          <h4>Reviewing your resume...</h4>
+        </div>
+        <div class="progress-bar" style="background:#eee; height:10px; border-radius:5px; margin:20px 0; overflow:hidden;">
+          <div class="progress-fill" id="progressFill" style="background:#7d85e6; width:0%; height:100%; transition: width 0.5s;"></div>
+        </div>
+        <div class="progress-status" id="progressStatus" style="color:#666;">Initializing...</div>
+      </div>
+
+      <!-- New Secondary Options Section -->
+      <div class="promo-section">
+        <!-- Builder Card -->
+        <a href="/build" class="promo-card builder">
+            <div class="promo-icon-box"><i class="fas fa-magic"></i></div>
+            <div class="promo-text">
+                <h4>No Resume?</h4>
+                <p>Build a professional ATS-friendly resume from scratch.</p>
+                <div class="promo-arrow">Start Building →</div>
+            </div>
+        </a>
+
+        <!-- History Card -->
+        <a href="/history" class="promo-card">
+            <div class="promo-icon-box"><i class="fas fa-history"></i></div>
+            <div class="promo-text">
+                <h4>Previous Results</h4>
+                <p>View your past analysis history and scores.</p>
+                <div class="promo-arrow">View History →</div>
+            </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

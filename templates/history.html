@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Resume Analysis History</title>
+  <link rel="icon" href="/static/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .logo-breathing {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 90%;
+    }
+    .logo-breathing img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #497eeb;
+      animation: breathing 2.8s ease-in-out infinite;
+    }
+    </style>
+</head>
+<body>
+<div class="logo-breathing">
+    <img src="/static/favicon.jpg" alt="Resume Checker Logo" />
+  </div>
+  <div class="history-container">
+    <h1 class="history-heading">Your Analysis History</h1>
+
+    {% if history %}
+      <div class="history-list">
+        {% for entry in history %}
+          <div class="history-card">
+            <div class="history-meta">
+              <span class="history-prompt">{{ entry.prompt }}</span>
+              <span class="history-time">{{ entry.timestamp }}</span>
+            </div>
+            <div class="history-jobdesc">
+              <strong>Job Description:</strong>
+              <pre>{{ entry.job_description }}</pre>
+            </div>
+            <div class="history-result">
+              {{ entry.result | safe }}
+            </div>
+            <div class="resume-download-section">
+    <h3>Your Updated Resume is Ready! 😎</h3>
+    <p>Click below to download your resume in your preferred format.</p>
+    <div class="download-buttons">
+        {% if entry.pdf_download %}
+        <a href="{{ entry.pdf_download }}" class="download-btn pdf" download>
+            📄 PDF
+        </a>
+        {% endif %}
+
+        {% if entry.docx_download %}
+        <a href="{{ entry.docx_download }}" class="download-btn docx" download>
+            📝 DOCX
+        </a>
+        {% endif %}
+    </div>
+</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="history-empty">No history found yet.</p>
+    {% endif %}
+
+    <div class="history-back">
+      <a href="/" class="back-button">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Resume is Ready</title>
+  <link rel="icon" href="/static/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e2eafc 0%, #cfd9df 50%, #b5c6e0 100%);
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1><i class="fas fa-check-circle"></i> Your Resume is Ready!</h1>
+
+    <div class="resume-download-section">
+      <h3>Your new resume has been generated.</h3>
+      <p>Download your resume in your preferred format:</p>
+      <div class="download-buttons">
+        {% if pdf_download %}
+        <a href="{{ pdf_download }}" class="download-btn pdf" download>
+          <i class="fas fa-file-pdf"></i> PDF
+        </a>
+        {% endif %}
+        {% if docx_download %}
+        <a href="{{ docx_download }}" class="download-btn docx" download>
+          <i class="fas fa-file-word"></i> DOCX
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="button-container">
+      <a href="/build" class="back-button"><i class="fas fa-arrow-left"></i> Back to Builder</a>
+      <a href="/" class="back-button"><i class="fas fa-home"></i> Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>
